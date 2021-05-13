@@ -1,0 +1,956 @@
+VERSION 5.00
+Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
+Begin VB.Form FrmRelBalContabil 
+   BorderStyle     =   1  'Fixed Single
+   Caption         =   "Balancete Contabil "
+   ClientHeight    =   3795
+   ClientLeft      =   1425
+   ClientTop       =   3165
+   ClientWidth     =   8775
+   Icon            =   "FrmRelBalContabil.frx":0000
+   LinkTopic       =   "Form1"
+   LockControls    =   -1  'True
+   MaxButton       =   0   'False
+   MinButton       =   0   'False
+   ScaleHeight     =   3795
+   ScaleWidth      =   8775
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.CommandButton CmdCancelar 
+      Caption         =   "&Cancelar"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   7260
+      TabIndex        =   7
+      Top             =   3360
+      Width           =   1335
+   End
+   Begin VB.CommandButton CmdImprimir 
+      Caption         =   "&Imprimir"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   5640
+      TabIndex        =   6
+      Top             =   3360
+      Width           =   1335
+   End
+   Begin VB.Frame FraPrincipal 
+      Height          =   3225
+      Left            =   60
+      TabIndex        =   0
+      Top             =   0
+      Width           =   8655
+      Begin VB.Frame FraNatureza 
+         Caption         =   " Natureza da Operação : "
+         ForeColor       =   &H00000000&
+         Height          =   1965
+         Left            =   120
+         TabIndex        =   26
+         Top             =   1200
+         Width           =   3675
+         Begin VB.CheckBox ChkTransferencia 
+            Caption         =   "Transferência"
+            ForeColor       =   &H00000000&
+            Height          =   255
+            Left            =   240
+            TabIndex        =   35
+            Top             =   1680
+            Width           =   1815
+         End
+         Begin VB.CheckBox ChkConsumo 
+            Caption         =   "Consumo"
+            ForeColor       =   &H00000000&
+            Height          =   255
+            Left            =   240
+            TabIndex        =   34
+            Top             =   941
+            Width           =   1815
+         End
+         Begin VB.CheckBox ChkConsignacao 
+            Caption         =   "Consignação - Fatura"
+            Height          =   255
+            Left            =   240
+            TabIndex        =   32
+            Top             =   694
+            Width           =   1935
+         End
+         Begin VB.CheckBox ChkNormal 
+            Caption         =   "Compra"
+            ForeColor       =   &H00000000&
+            Height          =   255
+            Left            =   240
+            TabIndex        =   31
+            Top             =   200
+            Width           =   1815
+         End
+         Begin VB.CheckBox ChkDoado 
+            Caption         =   "Doação"
+            ForeColor       =   &H00000000&
+            Height          =   255
+            Left            =   240
+            TabIndex        =   30
+            Top             =   447
+            Width           =   1815
+         End
+         Begin VB.CheckBox ChkDevolucao 
+            Caption         =   "Devolução Consumo"
+            ForeColor       =   &H00000000&
+            Height          =   255
+            Left            =   240
+            TabIndex        =   29
+            Top             =   1188
+            Width           =   1815
+         End
+         Begin VB.CheckBox ChkInventario 
+            Caption         =   "Ajuste de Inventário"
+            ForeColor       =   &H00000000&
+            Height          =   255
+            Left            =   240
+            TabIndex        =   28
+            Top             =   1435
+            Width           =   1815
+         End
+         Begin VB.CommandButton CmdTodasNaturezas 
+            Caption         =   "&Todas"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   375
+            Left            =   2640
+            TabIndex        =   27
+            Top             =   1260
+            Width           =   855
+         End
+      End
+      Begin VB.Frame FraValores 
+         Caption         =   " Valores Indexados:"
+         ForeColor       =   &H00000000&
+         Height          =   795
+         Left            =   6660
+         TabIndex        =   23
+         Top             =   2340
+         Visible         =   0   'False
+         Width           =   1815
+         Begin VB.OptionButton OptIndexSim 
+            Caption         =   "&Sim"
+            ForeColor       =   &H00000000&
+            Height          =   315
+            Left            =   180
+            TabIndex        =   25
+            Top             =   300
+            Width           =   735
+         End
+         Begin VB.OptionButton OptIndexNao 
+            Caption         =   "&Não"
+            ForeColor       =   &H00000000&
+            Height          =   315
+            Left            =   1020
+            TabIndex        =   24
+            Top             =   300
+            Value           =   -1  'True
+            Width           =   735
+         End
+      End
+      Begin VB.Frame FraCatOpe 
+         Caption         =   " Agrupamento"
+         Height          =   795
+         Left            =   3840
+         TabIndex        =   20
+         Top             =   2340
+         Visible         =   0   'False
+         Width           =   2715
+         Begin VB.OptionButton OptOperação 
+            Caption         =   "Operação"
+            Height          =   195
+            Left            =   1320
+            TabIndex        =   22
+            Top             =   360
+            Width           =   1095
+         End
+         Begin VB.OptionButton OpCategoria 
+            Caption         =   "Categoria"
+            Height          =   195
+            Left            =   120
+            TabIndex        =   21
+            Top             =   360
+            Value           =   -1  'True
+            Width           =   1095
+         End
+      End
+      Begin VB.Frame FraApresentaNatureza 
+         Caption         =   " Apresenta Totais das Naturezas de  Operação"
+         Enabled         =   0   'False
+         ForeColor       =   &H00800000&
+         Height          =   615
+         Left            =   3720
+         TabIndex        =   8
+         Top             =   4020
+         Visible         =   0   'False
+         Width           =   4455
+         Begin VB.OptionButton OptNatOperSim 
+            Caption         =   "&Sim"
+            ForeColor       =   &H00800000&
+            Height          =   315
+            Left            =   240
+            TabIndex        =   10
+            Top             =   180
+            Width           =   735
+         End
+         Begin VB.OptionButton OptNatOperNat 
+            Caption         =   "&Não"
+            ForeColor       =   &H00800000&
+            Height          =   315
+            Left            =   960
+            TabIndex        =   9
+            Top             =   200
+            Value           =   -1  'True
+            Width           =   735
+         End
+      End
+      Begin VB.Frame FraAniversarios 
+         Caption         =   "Período:"
+         ForeColor       =   &H00000000&
+         Height          =   855
+         Left            =   3840
+         TabIndex        =   1
+         Top             =   1200
+         Width           =   4635
+         Begin MSComCtl2.DTPicker DtpInicio 
+            Height          =   315
+            Left            =   720
+            TabIndex        =   3
+            Top             =   300
+            Width           =   1575
+            _ExtentX        =   2778
+            _ExtentY        =   556
+            _Version        =   393216
+            CheckBox        =   -1  'True
+            Format          =   49741825
+            CurrentDate     =   37426
+         End
+         Begin MSComCtl2.DTPicker DtpFim 
+            Height          =   315
+            Left            =   2940
+            TabIndex        =   5
+            Top             =   300
+            Width           =   1575
+            _ExtentX        =   2778
+            _ExtentY        =   556
+            _Version        =   393216
+            CheckBox        =   -1  'True
+            CustomFormat    =   "MM/yyyy"
+            Format          =   49741825
+            CurrentDate     =   37426
+         End
+         Begin VB.Label Label4 
+            Alignment       =   2  'Center
+            AutoSize        =   -1  'True
+            Caption         =   "Início:"
+            ForeColor       =   &H00000000&
+            Height          =   195
+            Left            =   180
+            TabIndex        =   2
+            Top             =   360
+            Width           =   465
+         End
+         Begin VB.Label Label2 
+            Alignment       =   2  'Center
+            AutoSize        =   -1  'True
+            Caption         =   "Fim:"
+            ForeColor       =   &H00000000&
+            Height          =   195
+            Left            =   2460
+            TabIndex        =   4
+            Top             =   360
+            Width           =   435
+         End
+      End
+      Begin Threed.SSPanel PanCategoria 
+         Height          =   465
+         Left            =   120
+         TabIndex        =   11
+         Top             =   700
+         Visible         =   0   'False
+         Width           =   8355
+         _Version        =   65536
+         _ExtentX        =   14737
+         _ExtentY        =   820
+         _StockProps     =   15
+         BackColor       =   12632256
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Begin MSMask.MaskEdBox MskPContas 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   12
+            Top             =   75
+            Width           =   1035
+            _ExtentX        =   1826
+            _ExtentY        =   556
+            _Version        =   393216
+            MaxLength       =   20
+            Mask            =   "XXXXXXXXXXXXXXXXXXXX"
+            PromptChar      =   " "
+         End
+         Begin Threed.SSCommand CmdLimpaCategoria 
+            Height          =   315
+            Left            =   7800
+            TabIndex        =   13
+            Top             =   80
+            Width           =   390
+            _Version        =   65536
+            _ExtentX        =   688
+            _ExtentY        =   556
+            _StockProps     =   78
+            MouseIcon       =   "FrmRelBalContabil.frx":2AFA
+            Picture         =   "FrmRelBalContabil.frx":2F4C
+         End
+         Begin MSDataListLib.DataCombo CboPContas 
+            Bindings        =   "FrmRelBalContabil.frx":305E
+            Height          =   315
+            Left            =   2340
+            TabIndex        =   33
+            Top             =   60
+            Width           =   5355
+            _ExtentX        =   9446
+            _ExtentY        =   556
+            _Version        =   393216
+            MatchEntry      =   -1  'True
+            Style           =   2
+            ListField       =   "cere_Tx_Descricao"
+            BoundColumn     =   "cere_cd_Estruturado"
+            Text            =   ""
+         End
+         Begin VB.Label LblConta 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackColor       =   &H00C0C0C0&
+            Caption         =   "Conta :"
+            ForeColor       =   &H00000000&
+            Height          =   195
+            Left            =   615
+            TabIndex        =   14
+            Top             =   135
+            Width           =   510
+         End
+      End
+      Begin Threed.SSPanel PanAlmoxarifado 
+         Height          =   465
+         Left            =   120
+         TabIndex        =   15
+         Top             =   200
+         Width           =   8355
+         _Version        =   65536
+         _ExtentX        =   14737
+         _ExtentY        =   829
+         _StockProps     =   15
+         BackColor       =   12632256
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.34
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Begin Threed.SSCommand CmdLimpaAlmoxarifado 
+            Height          =   315
+            Left            =   7800
+            TabIndex        =   16
+            Top             =   80
+            Width           =   390
+            _Version        =   65536
+            _ExtentX        =   688
+            _ExtentY        =   556
+            _StockProps     =   78
+            MouseIcon       =   "FrmRelBalContabil.frx":307C
+            Picture         =   "FrmRelBalContabil.frx":34CE
+         End
+         Begin MSDataListLib.DataCombo CboAlmoxarifado 
+            Bindings        =   "FrmRelBalContabil.frx":35E0
+            Height          =   315
+            Left            =   2400
+            TabIndex        =   17
+            Top             =   60
+            Width           =   5295
+            _ExtentX        =   9340
+            _ExtentY        =   556
+            _Version        =   393216
+            MatchEntry      =   -1  'True
+            Style           =   2
+            ListField       =   "cere_Tx_Descricao"
+            BoundColumn     =   "cere_cd_Estruturado"
+            Text            =   ""
+         End
+         Begin MSMask.MaskEdBox MskAlmoxarifado 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   18
+            Top             =   80
+            Width           =   1095
+            _ExtentX        =   1931
+            _ExtentY        =   556
+            _Version        =   393216
+            PromptChar      =   " "
+         End
+         Begin VB.Label LblAlmoxarifado 
+            Alignment       =   1  'Right Justify
+            Caption         =   "Almoxarifado:"
+            ForeColor       =   &H00000000&
+            Height          =   195
+            Left            =   120
+            TabIndex        =   19
+            Top             =   140
+            Width           =   945
+         End
+      End
+   End
+   Begin MSAdodcLib.Adodc DatAlmoxarifado 
+      Height          =   330
+      Left            =   360
+      Top             =   4920
+      Visible         =   0   'False
+      Width           =   2295
+      _ExtentX        =   4048
+      _ExtentY        =   582
+      ConnectMode     =   0
+      CursorLocation  =   3
+      IsolationLevel  =   -1
+      ConnectionTimeout=   15
+      CommandTimeout  =   30
+      CursorType      =   3
+      LockType        =   3
+      CommandType     =   8
+      CursorOptions   =   0
+      CacheSize       =   50
+      MaxRecords      =   0
+      BOFAction       =   0
+      EOFAction       =   0
+      ConnectStringType=   1
+      Appearance      =   1
+      BackColor       =   -2147483643
+      ForeColor       =   -2147483640
+      Orientation     =   0
+      Enabled         =   -1
+      Connect         =   ""
+      OLEDBString     =   ""
+      OLEDBFile       =   ""
+      DataSourceName  =   ""
+      OtherAttributes =   ""
+      UserName        =   ""
+      Password        =   ""
+      RecordSource    =   ""
+      Caption         =   "DatAlmoxarifado"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      _Version        =   393216
+   End
+   Begin MSAdodcLib.Adodc DatPContas 
+      Height          =   330
+      Left            =   2760
+      Top             =   4920
+      Visible         =   0   'False
+      Width           =   2295
+      _ExtentX        =   4048
+      _ExtentY        =   582
+      ConnectMode     =   0
+      CursorLocation  =   3
+      IsolationLevel  =   -1
+      ConnectionTimeout=   15
+      CommandTimeout  =   30
+      CursorType      =   3
+      LockType        =   3
+      CommandType     =   8
+      CursorOptions   =   0
+      CacheSize       =   50
+      MaxRecords      =   0
+      BOFAction       =   0
+      EOFAction       =   0
+      ConnectStringType=   1
+      Appearance      =   1
+      BackColor       =   -2147483643
+      ForeColor       =   -2147483640
+      Orientation     =   0
+      Enabled         =   -1
+      Connect         =   ""
+      OLEDBString     =   ""
+      OLEDBFile       =   ""
+      DataSourceName  =   ""
+      OtherAttributes =   ""
+      UserName        =   ""
+      Password        =   ""
+      RecordSource    =   ""
+      Caption         =   "DatPContas"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      _Version        =   393216
+   End
+End
+Attribute VB_Name = "FrmRelBalContabil"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Explicit
+Dim XFT_ALMOXARIFADO As String
+Private Sub CboAlmoxarifado_Change()
+    If CboAlmoxarifado.Text <> "" Then
+        DatAlmoxarifado.Recordset.Bookmark = CboAlmoxarifado.SelectedItem
+        MskAlmoxarifado.Mask = ""
+        MskAlmoxarifado.Text = DatAlmoxarifado.Recordset.Fields("cere_cd_Estruturado")
+        MskAlmoxarifado.Mask = pPCRmascara
+    Else
+        MskAlmoxarifado.Mask = ""
+        MskAlmoxarifado.Text = ""
+        MskAlmoxarifado.Mask = pPCRmascara
+    End If
+End Sub
+
+Private Sub cmdCancelar_Click()
+    Unload Me
+End Sub
+Private Sub CmdImprimir_Click()
+    'variaveis
+    Dim XLT_CONSULTA        As String
+    Dim XLL_CODMOEDA        As Integer
+    Dim XLO_MOEDA           As ADODB.Recordset
+    
+    Dim XLT_TEXTOPERIODO    As String
+    Dim XLT_FILTRPERIODO    As String
+    Dim XLT_FILTRPERSALD    As String
+    
+    Dim XLT_TEXTOALMOXAR    As String
+    Dim XLT_FILTRALMOXAR    As String
+    
+    'Dim XLT_TEXTOCATEGOR    As String
+    'Dim XLT_FILTRCATEGOR    As String
+    Dim XLT_CODESTRUTURA    As String
+    Dim XLI_POSICAONIVEL    As Integer
+    Dim XLO_CATEGORIA       As Object
+    Dim XLI_TAMANHO         As Integer
+    
+    Dim XLT_TEXTOMATERIA    As String
+    Dim XLT_FILTRMATERIA    As String
+    
+    Dim XLT_FILTRNATUREZ    As String
+    Dim XLT_FILTRNATUREZ_E  As String
+    Dim XLT_FILTRNATUREZ_S  As String
+    Dim XLT_TEXTONATUREZ    As String
+    
+    Screen.MousePointer = vbHourglass
+    
+
+    If ChkNormal.Value = 0 And _
+       ChkDoado.Value = 0 And _
+       ChkDevolucao.Value = 0 And _
+       ChkConsignacao.Value = 0 And _
+       ChkInventario.Value = 0 Then
+        MsgBox "Seleciona pelo menos uma Natureza", vbCritical + vbApplicationModal, "ATENÇÃO"
+        Exit Sub
+    End If
+    'SELECIONA MOEDA PADRAO
+    XLT_CONSULTA = "ConsESTRelBalancoDiaSM"
+        
+'    'categoria
+'    If CboCategoria.BoundText <> "" Then
+'        XLT_FILTRCATEGOR = ""
+'        XLI_TAMANHO = Len(Trim(MskCategoria.Text))
+'        XLI_POSICAONIVEL = 0
+'        'For XGI_INDICE = 1 To CboNivel.BoundText
+'        XLI_POSICAONIVEL = InStr(XLI_POSICAONIVEL + 1, DatCategoria.Recordset.Fields("cate_cd_Estruturado"), ".")
+'        XLT_CODESTRUTURA = Left(DatCategoria.Recordset.Fields("cate_cd_Estruturado"), XLI_POSICAONIVEL)
+'        XGT_SQL = "SELECT * FROM Categorias WHERE (LEFT(cate_cd_Estruturado," & Len(XLT_CODESTRUTURA) & _
+'                           ") = '" & XLT_CODESTRUTURA & "') AND (cate_cd_UltNivel=1)"
+'        SubQOpenRecordset XLO_CATEGORIA, XGT_SQL, Estatico
+'        If XLT_FILTRCATEGOR = "" Then
+'            XLT_FILTRCATEGOR = " AND (LEFT(ConsESTRelCategoria.cate_cd_Estruturado," & _
+'            XLI_TAMANHO & ")='" & Left(XLO_CATEGORIA.Fields("cate_cd_Estruturado"), XLI_TAMANHO) & "' "
+'        Else
+'            XLT_FILTRCATEGOR = XLT_FILTRCATEGOR & _
+'            " OR LEFT(ConsESTRelCategoria.cate_cd_Estruturado," & XLI_TAMANHO & ")='" & _
+'            Left(XLO_CATEGORIA.Fields("cate_cd_Estruturado"), XLI_TAMANHO) & "' "
+'        End If
+'        XLO_CATEGORIA.Close
+'        'Next
+'        XLT_TEXTOCATEGOR = "Categoria: " & CboCategoria.Text
+'        XLT_FILTRCATEGOR = XLT_FILTRCATEGOR & ")"
+'    Else
+'        XLT_TEXTOCATEGOR = "Categoria: Geral"
+'        XLT_FILTRCATEGOR = ""
+'    End If
+    
+    
+    '**************************************************************************
+    'NATUREZA
+    XLT_FILTRNATUREZ_E = ""
+    XLT_FILTRNATUREZ_S = ""
+    If ChkNormal.Value = 1 Then
+        XLT_FILTRNATUREZ_E = XLT_CONSULTA & ".NatOperacao IN ('1'"
+        XLT_TEXTONATUREZ = ChkNormal.Caption
+    End If
+    If ChkDoado.Value = 1 Then
+        If Len(Trim(XLT_FILTRNATUREZ_E)) = 0 Then
+            XLT_FILTRNATUREZ_E = XLT_CONSULTA & ".NatOperacao IN ('2'"
+        Else
+            XLT_FILTRNATUREZ_E = XLT_FILTRNATUREZ_E & ",'2'"
+        End If
+        If Len(Trim(XLT_TEXTONATUREZ)) = 0 Then
+            XLT_TEXTONATUREZ = ChkDoado.Caption
+        Else
+            XLT_TEXTONATUREZ = XLT_TEXTONATUREZ & ", " & ChkDoado.Caption
+        End If
+    End If
+    If ChkConsignacao.Value = 1 Then
+        If Len(Trim(XLT_FILTRNATUREZ_E)) = 0 Then
+            XLT_FILTRNATUREZ_E = XLT_CONSULTA & ".NatOperacao IN ('3'"
+        Else
+            XLT_FILTRNATUREZ_E = XLT_FILTRNATUREZ_E & ",'3'"
+        End If
+        If Len(Trim(XLT_TEXTONATUREZ)) = 0 Then
+            XLT_TEXTONATUREZ = ChkConsignacao.Caption
+        Else
+            XLT_TEXTONATUREZ = XLT_TEXTONATUREZ & ", " & ChkConsignacao.Caption
+        End If
+    End If
+    If ChkConsumo.Value = 1 Then
+        XLT_FILTRNATUREZ_S = XLT_CONSULTA & ".NatOperacao IN ('4'"
+        If Len(Trim(XLT_TEXTONATUREZ)) = 0 Then
+            XLT_TEXTONATUREZ = ChkConsumo.Caption
+        Else
+            XLT_TEXTONATUREZ = XLT_TEXTONATUREZ & ", " & ChkConsumo.Caption
+        End If
+    End If
+    If ChkDevolucao.Value = 1 Then
+        If Len(Trim(XLT_FILTRNATUREZ_S)) = 0 Then
+            XLT_FILTRNATUREZ_S = XLT_CONSULTA & ".NatOperacao IN ('2'"
+        Else
+            XLT_FILTRNATUREZ_S = XLT_FILTRNATUREZ_S & ",'2'"
+        End If
+        If Len(Trim(XLT_TEXTONATUREZ)) = 0 Then
+            XLT_TEXTONATUREZ = ChkDevolucao.Caption
+        Else
+            XLT_TEXTONATUREZ = XLT_TEXTONATUREZ & ", " & ChkDevolucao.Caption
+        End If
+    End If
+    If ChkInventario.Value = 1 Then
+        If Len(Trim(XLT_FILTRNATUREZ_E)) = 0 Then
+            XLT_FILTRNATUREZ_E = XLT_CONSULTA & ".NatOperacao IN ('0'"
+        Else
+            XLT_FILTRNATUREZ_E = XLT_FILTRNATUREZ_E & ",'0'"
+        End If
+        If Len(Trim(XLT_FILTRNATUREZ_S)) = 0 Then
+            XLT_FILTRNATUREZ_S = XLT_CONSULTA & ".NatOperacao IN ('0'"
+        Else
+            XLT_FILTRNATUREZ_S = XLT_FILTRNATUREZ_S & ",'0'"
+        End If
+        If Len(Trim(XLT_TEXTONATUREZ)) = 0 Then
+            XLT_TEXTONATUREZ = ChkInventario.Caption
+        Else
+            XLT_TEXTONATUREZ = XLT_TEXTONATUREZ & ", " & ChkInventario.Caption
+        End If
+    End If
+    If ChkTransferencia.Value = 1 Then
+        If Len(Trim(XLT_FILTRNATUREZ_E)) = 0 Then
+            XLT_FILTRNATUREZ_E = XLT_CONSULTA & ".NatOperacao IN ('5', '6'"
+        Else
+            XLT_FILTRNATUREZ_E = XLT_FILTRNATUREZ_E & ",'5','6'"
+        End If
+        If Len(Trim(XLT_FILTRNATUREZ_S)) = 0 Then
+            XLT_FILTRNATUREZ_S = XLT_CONSULTA & ".NatOperacao IN ('1'"
+        Else
+            XLT_FILTRNATUREZ_S = XLT_FILTRNATUREZ_S & ",'1'"
+        End If
+        If Len(Trim(XLT_TEXTONATUREZ)) = 0 Then
+            XLT_TEXTONATUREZ = ChkTransferencia.Caption
+        Else
+            XLT_TEXTONATUREZ = XLT_TEXTONATUREZ & ", " & ChkTransferencia.Caption
+        End If
+    End If
+    If Len(XLT_FILTRNATUREZ_E) <> 0 And Len(XLT_FILTRNATUREZ_S) <> 0 Then
+        XLT_FILTRNATUREZ = " AND ((" & XLT_FILTRNATUREZ_E & ") AND Situacao = 'E') OR (" & XLT_FILTRNATUREZ_S & ") AND Situacao = 'S')) "
+    ElseIf Len(XLT_FILTRNATUREZ_E) <> 0 And Len(XLT_FILTRNATUREZ_S) = 0 Then
+        XLT_FILTRNATUREZ = " AND (" & XLT_FILTRNATUREZ_E & ") AND Situacao = 'E') "
+    ElseIf Len(XLT_FILTRNATUREZ_E) = 0 And Len(XLT_FILTRNATUREZ_S) <> 0 Then
+        XLT_FILTRNATUREZ = " AND (" & XLT_FILTRNATUREZ_S & ") AND Situacao = 'S') "
+    Else
+        XLT_FILTRNATUREZ = ""
+    End If
+'    XLT_FILTRNATUREZ = XLT_FILTRNATUREZ & ")) "
+    If ChkNormal.Value = 1 And _
+        ChkDoado.Value = 1 And _
+        ChkConsignacao.Value = 1 And _
+        ChkDevolucao.Value = 1 And _
+        ChkInventario.Value = 1 Then
+        XLT_TEXTONATUREZ = "Geral"
+    End If
+    '******************************************************************************
+    'cria A QUERY categoria
+    XGT_SQL = _
+      "SELECT " & _
+      "  cate_tx_descricao," & _
+      "  cate_cd_estruturado," & _
+      "  cate_cd_ultnivel," & _
+      "  cate_nr_tamnivel," & _
+      "  codContaEstoque," & _
+      "  empr_cd_empresa " & _
+      "FROM ConsESTRelCategoria " & _
+      "WHERE empr_cd_empresa = " & PCodEmpresa & " " & _
+      "GROUP BY " & _
+      "  cate_tx_descricao," & _
+      "  cate_cd_estruturado," & _
+      "  cate_cd_ultnivel," & _
+      "  cate_nr_tamnivel," & _
+      "  codContaEstoque," & _
+      "  empr_cd_empresa " & _
+      "ORDER BY cate_cd_estruturado"
+
+    'XGT_SQL = XGT_SQL & XLT_FILTRCATEGOR
+    
+    'abre a query
+    SubQOpenRecordset XGO_QUERYREL, XGT_SQL, Estatico
+    
+    'PERIODO PARA ENTRADAS E SAIDAS
+    If FunNulo(DtpInicio.Value) <> "" And FunNulo(DtpFim.Value) <> "" Then
+        XLT_TEXTOPERIODO = "Período: " & Format(DtpInicio.Value, "dd/MM/yy") & _
+                            " a " & Format(DtpFim.Value, "dd/MM/yy")
+        XLT_FILTRPERIODO = " AND (" & XLT_CONSULTA & ".Movimento >= " & FunNuloData(DtpInicio.Value, NomeSgbd) & _
+                           " AND  " & XLT_CONSULTA & ".Movimento <= " & FunNuloData(DtpFim.Value, NomeSgbd) & ")"
+
+    ElseIf FunNulo(DtpInicio.Value) <> "" And FunNulo(DtpFim.Value) = "" Then
+        XLT_TEXTOPERIODO = "Período: A partir de " & Format$(DtpInicio.Value, "dd/MM/YY")
+        XLT_FILTRPERIODO = " AND (" & XLT_CONSULTA & ".Movimento >= " & FunNuloData(DtpInicio.Value, NomeSgbd) & ")"
+
+    ElseIf FunNulo(DtpInicio.Value) = "" And FunNulo(DtpFim.Value) <> "" Then
+        XLT_TEXTOPERIODO = "Período: Até " & Format$(DtpFim.Value, "dd/MM/YY")
+        XLT_FILTRPERIODO = " AND (" & XLT_CONSULTA & ".Movimento <= " & FunNuloData(DtpFim.Value, NomeSgbd) & ")"
+
+    ElseIf FunNulo(DtpInicio.Value) = "" And FunNulo(DtpFim.Value) = "" Then
+        XLT_TEXTOPERIODO = "Período: Geral"
+        XLT_FILTRPERIODO = ""
+    End If
+
+    'PERIODO PARA SALDO
+    If FunNulo(DtpInicio.Value) <> "" Then
+        XLT_FILTRPERSALD = " AND (" & XLT_CONSULTA & ".Movimento < " & FunNuloData(DtpInicio.Value, NomeSgbd) & ")"
+    Else
+        XLT_FILTRPERSALD = " AND (" & XLT_CONSULTA & ".Movimento < " & FunNuloData("01/01/0001", NomeSgbd) & ")"
+    End If
+    
+    'almoxarifado
+    If CboAlmoxarifado.BoundText <> "" Then
+        XLT_FILTRALMOXAR = " AND (" & XLT_CONSULTA & ".PcrEntrada = '" & DatAlmoxarifado.Recordset.Fields("cere_cd_Pcr") & "')"
+        XLT_TEXTOALMOXAR = "Almoxarifado: " & CboAlmoxarifado.Text
+    Else
+        XLT_FILTRALMOXAR = ""
+        XLT_TEXTOALMOXAR = ""
+    End If
+    
+    'ABRE QUERY DE SALDO ANTERIOR
+    'Colocado para não considerar Aplicação Direta
+    XGT_SQL = "SELECT * FROM " & XLT_CONSULTA & " WHERE empr_cd_Empresa = " & _
+    PCodEmpresa '& " AND AplDireta = 'N' "   -  Tirado porque para saldo anterior deve considerar tudo
+    XGT_SQL = XGT_SQL & XLT_FILTRPERSALD & XLT_FILTRALMOXAR
+    SubQOpenRecordset XGO_QUERYSAL, XGT_SQL, Estatico
+    
+    'ABRE QUERY DE ENTRADA E SAIDA
+'Foi tirada a exclusão da aplicação direta do relatório porque a contabilização da aplicação
+'direta foi alterada para registrar uma entrada e uma saída, já que a saída tem que ser pelo custo médio,
+'o que estava dando uma diferença na contabilização.
+'      XGT_SQL = "SELECT * FROM " & XLT_CONSULTA & _
+'                " WHERE (" & XLT_CONSULTA & ".empr_cd_Empresa = " & PCodEmpresa & _
+'                        " AND AplDireta = 'N')"
+      XGT_SQL = "SELECT * FROM " & XLT_CONSULTA & _
+                " WHERE (" & XLT_CONSULTA & ".empr_cd_Empresa = " & PCodEmpresa & ")"
+      XGT_SQL = XGT_SQL & XLT_FILTRPERIODO & XLT_FILTRALMOXAR & XLT_FILTRNATUREZ
+      SubQOpenRecordset XGO_QUERYBAL, XGT_SQL, Estatico
+    
+    'abre query cabecalho
+    XGT_SQL = "SELECT * FROM Empresas WHERE empr_cd_Empresa = " & PCodEmpresa
+    SubQOpenRecordset XGO_QUERYCAB, XGT_SQL, Estatico
+    
+    'ABRE O RELATORIO
+    FrmVisRelatorios.Caption = "Balancete Contabil"
+    Set XGR_APLICACAO = New CRAXDRT.Application
+    Set XGR_RELATORIO = XGR_APLICACAO.OpenReport(XGT_DirSistema + "\Relatorios\RelBalContabil.rpt")
+    XGR_RELATORIO.Database.SetDataSource XGO_QUERYREL, 3, 1
+    
+    'codigo da empresa
+    XGR_RELATORIO.FormulaFields.GetItemByName("CodEmpresa").Text = Chr(34) & PCodEmpresa & Chr(34)
+
+    'periodo
+    XGR_RELATORIO.FormulaFields.GetItemByName("Periodo").Text = Chr(34) & XLT_TEXTOPERIODO & Chr(34)
+
+    'Almoxarifado
+    If FunNulo(XLT_TEXTOALMOXAR) <> "" Then
+        XGR_RELATORIO.FormulaFields.GetItemByName("Almoxarifado").Text = Chr(34) & XLT_TEXTOALMOXAR & Chr(34)
+    End If
+
+    'Categoria
+    'XGR_RELATORIO.FormulaFields.GetItemByName("Categoria").Text = Chr(34) & XLT_TEXTOCATEG & Chr(34)
+    
+    'data inicio
+    If FunNulo(DtpInicio.Value) <> "" Then
+        XGR_RELATORIO.FormulaFields.GetItemByName("DtInicio").Text = Chr(34) & DtpInicio.Value & Chr(34)
+    Else
+        XGR_RELATORIO.FormulaFields.GetItemByName("DtInicio").Text = Chr(34) & "01/01/0001" & Chr(34)
+    End If
+    
+    'Valor Indexado
+    If OptIndexSim.Value = True Then
+        XGR_RELATORIO.FormulaFields.GetItemByName("Indexado").Text = Chr(34) & "S" & Chr(34)
+        XGR_RELATORIO.FormulaFields.GetItemByName("Indexador").Text = Chr(34) & "Valores em " & funNomeMoeda() & Chr(34)
+    Else
+        XGR_RELATORIO.FormulaFields.GetItemByName("Indexado").Text = Chr(34) & "N" & Chr(34)
+        XGR_RELATORIO.FormulaFields.GetItemByName("Indexador").Text = Chr(34) & "Valores em Moeda Nacional" & Chr(34)
+    End If
+
+    'abre sub relatorios
+    FrmVisRelatorios.SubAlterarDataSource_Subrelatorios XGR_RELATORIO, XGO_QUERYCAB, "Empresas"
+    FrmVisRelatorios.SubAlterarDataSource_Subrelatorios XGR_RELATORIO, XGO_QUERYSAL, "ConsESTRelBalancoSaldo"
+    FrmVisRelatorios.SubAlterarDataSource_Subrelatorios XGR_RELATORIO, XGO_QUERYBAL, "ConsESTRelBalancoEntSai"
+    
+    'APRESENTA relatorio principal
+    FrmVisRelatorios.SubVerRelatorio XGR_RELATORIO, ""
+    
+    Screen.MousePointer = vbDefault
+End Sub
+Private Sub CmdLimpaAlmoxarifado_Click()
+    CboAlmoxarifado.BoundText = ""
+End Sub
+
+
+Private Sub CmdTodasNaturezas_Click()
+  ChkConsignacao.Value = 1
+  ChkDevolucao.Value = 1
+  ChkDoado.Value = 1
+  ChkInventario.Value = 1
+  ChkNormal.Value = 1
+  ChkConsumo.Value = 1
+  ChkTransferencia.Value = 1
+
+End Sub
+
+Private Sub Form_Activate()
+    Dim XLT_ALMOXARIFADO
+    
+    Set Formulario = FrmRelBalContabil
+    
+    'verifica se cr do usuario é almoxarifado
+    XLT_ALMOXARIFADO = funAlmoxarifadoOper(func_cd_operador)
+    If XLT_ALMOXARIFADO <> "0" Then
+        CboAlmoxarifado.BoundText = XLT_ALMOXARIFADO
+    Else
+        CboAlmoxarifado.BoundText = XFT_ALMOXARIFADO
+    End If
+End Sub
+Private Sub Form_Load()
+    Set Formulario = FrmRelBalContabil
+    
+    'carrega almoxarifados
+    XGT_SQL = "SELECT * FROM CentroResultados WHERE empr_cd_Empresa=" & PCodEmpresa & _
+              " AND cere_bl_ContrAlmoxarifado='S'"
+    subConectarControleDados DatAlmoxarifado, XGT_SQL, Estatico
+
+
+    'PEGA O ALMOXARIFADO CENTRAL
+    DatAlmoxarifado.Recordset.Filter = "cere_bl_AlmoxCentral='S'"
+    XFT_ALMOXARIFADO = DatAlmoxarifado.Recordset!cere_cd_estruturado
+    DatAlmoxarifado.Recordset.Filter = ""
+    CboAlmoxarifado.BoundText = ""
+    MskAlmoxarifado.Mask = ""
+    MskAlmoxarifado.Text = ""
+    MskAlmoxarifado.Mask = pPCRmascara
+    
+    'Carrega Plano Contas
+    XGT_SQL = "SELECT * FROM PlanoContas WHERE empr_cd_Empresa=" & PCodEmpresa '& _
+              '" AND cere_bl_ContrAlmoxarifado='S'"
+    subConectarControleDadosNV DatPContas, XGT_SQL, Estatico
+    
+    'carrega categorias
+'    XGT_SQL = "SELECT * FROM ConsGENCatCombo WHERE cate_cd_UltNivel=1 ORDER BY cate_cd_Estruturado"
+'    subConectarControleDados DatCategoria, XGT_SQL, Estatico
+'    CboCategoria.BoundText = ""
+'    MskCategoria.Mask = ""
+'    MskCategoria.Text = ""
+'    MskCategoria.Mask = pCategoriaMascara
+       
+    DtpInicio.Value = "01/" & Format(Date, "MM/YYYY")
+    DtpFim.Value = Date
+    
+End Sub
+
+Private Sub MskAlmoxarifado_GotFocus()
+    subSelecionaMSK MskAlmoxarifado
+End Sub
+Private Sub MskAlmoxarifado_LostFocus()
+    'MskAlmoxarifado.PromptInclude = False
+    If Len(Trim(MskAlmoxarifado.Text)) <> 0 Then
+        'MskAlmoxarifado.Text = Format(MskAlmoxarifado.Text, Replace(pPCRmascara, "9", "0"))
+        'MskAlmoxarifado.PromptInclude = True
+        CboAlmoxarifado.BoundText = MskAlmoxarifado.Text
+        If CboAlmoxarifado.Text = "" Then
+            MsgBox "Não existe Centro de Custo com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
+        End If
+    End If
+    MskAlmoxarifado.PromptInclude = True
+End Sub
+'Private Sub MskCategoria_LostFocus()
+'    MskCategoria.PromptInclude = False
+'    If Len(Trim(MskCategoria.Text)) <> 0 Then
+'        MskCategoria.PromptInclude = True
+'        CboCategoria.BoundText = MskCategoria.Text
+'        If CboCategoria.Text = "" Then
+'            MsgBox "Não existe Categoria com este código.", vbCritical + vbOKOnly, "ATENÇÃO"
+'        End If
+'    End If
+'    MskCategoria.PromptInclude = True
+'End Sub
+
+
