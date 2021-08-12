@@ -1,9 +1,9 @@
 VERSION 5.00
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Begin VB.Form TelaFornecedores 
    Caption         =   "Tabela de Fornecedores"
@@ -1508,13 +1508,13 @@ Private Sub HabilitaBotoes()
     If Not FunTabelaVazia(Adodc1) Then
         CmdAlterar.Enabled = True
         CmdExcluir.Enabled = True
-        CmdImprimir.Enabled = True
+        Cmdimprimir.Enabled = True
         CmdOrdem.Enabled = True
         cboLocalizar.Enabled = True
     Else
         CmdAlterar.Enabled = False
         CmdExcluir.Enabled = False
-        CmdImprimir.Enabled = False
+        Cmdimprimir.Enabled = False
         CmdOrdem.Enabled = False
         cboLocalizar.Enabled = False
     End If
@@ -1534,7 +1534,7 @@ Private Sub DesabilitaBotoes()
     CmdExcluir.Enabled = False
     'Botao_Fil.Enabled = False
     CmdSair.Enabled = False
-    CmdImprimir.Enabled = False
+    Cmdimprimir.Enabled = False
     CmdOrdem.Enabled = False
 End Sub
 Private Sub Botao_Fil_Click()
@@ -1802,7 +1802,7 @@ RotuloErro:
 End Sub
 
 Private Sub cmdExpDominio_Click()
-    TelaExpFornecedoresDominio.Show
+    'TelaExpFornecedoresDominio.Show
 End Sub
 
 Private Sub cmdExport_Click()
@@ -1999,12 +1999,12 @@ Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, 
 '    End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
     cboLocalizar.Text = ""
     If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaFornecedores
         TelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, X
+        FunExecutaFiltro Adodc1, Formulario, x
         TelaValoresGlobais "G"
     End If
     
