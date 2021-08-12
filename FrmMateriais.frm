@@ -2096,7 +2096,7 @@ Private Sub CmdAlterarUnidade_Click()
         End If
         
         XFT_UNIDADE = "A"
-        SubDesabilitaBotoes
+        subDesabilitaBotoes
         TabMateriais.Enabled = False
         CmdGravar.Enabled = False
         CmdDesistir.Enabled = False
@@ -2120,7 +2120,7 @@ Private Sub CmdAlterarUnidade_Click()
 End Sub
 
 'Desabilita botoes de unidades
-Sub SubDesabilitaBotoes()
+Sub subDesabilitaBotoes()
     CmdInserirUnidade.Enabled = False
     CmdAlterarUnidade.Enabled = False
     cmdExcluirUnidade.Enabled = False
@@ -2231,7 +2231,7 @@ Private Sub CmdConfirmarUnidade_Click()
     PanCadUnidade.Visible = False
     
     If VFX_UNIDADE(0, 0) <> Empty Then
-        SubHabilitaBotoes
+        subHabilitaBotoes
     Else
         CmdInserirUnidade.Enabled = True
     End If
@@ -2265,7 +2265,7 @@ Private Sub CmdExcluirUnidade_Click()
             Exit Sub
         End If
         
-        SubDesabilitaBotoes
+        subDesabilitaBotoes
         TDBGrid1.Enabled = False
         
         If TDBGrid1.Columns("Situacao").Text <> "E" Then
@@ -2282,7 +2282,7 @@ Private Sub CmdExcluirUnidade_Click()
         
         TDBGrid1.Enabled = True
         TDBGrid1.Update
-        SubHabilitaBotoes
+        subHabilitaBotoes
     End If
     Exit Sub
     
@@ -2334,7 +2334,7 @@ Function funChecaUnidade(XLL_CODIGOMATERIAL As Long, _
 End Function
 
 'habilita botoes de uinidade
-Sub SubHabilitaBotoes()
+Sub subHabilitaBotoes()
     CmdInserirUnidade.Enabled = True
     CmdAlterarUnidade.Enabled = True
     CmdUnidadeControle.Enabled = True
@@ -2353,7 +2353,7 @@ End Sub
 'Preparar Insercao da unidade padrão
 Private Sub CmdInserirUnidade_Click()
     XFT_UNIDADE = "I"
-    SubDesabilitaBotoes
+    subDesabilitaBotoes
     PanCadUnidade.Visible = True
     PanCadUnidade.Enabled = True
     TxtUnidade.Enabled = True
@@ -2452,7 +2452,7 @@ Private Sub CmdSairUnidade_Click()
     CmdGravar.Enabled = True
     CmdDesistir.Enabled = True
     TDBGrid1.Enabled = True
-    SubHabilitaBotoes
+    subHabilitaBotoes
     TDBGrid1.SetFocus
     Exit Sub
 End Sub
@@ -2519,12 +2519,12 @@ Private Sub Form_Load()
         XFL_CODIGOMATERIAL = Chave
         subPrepararInsercao
         subDesabHabCampos False
-        SubHabilitaBotoes
+        subHabilitaBotoes
     ElseIf XInserir = "A" Then
         Me.Caption = Me.Caption & " - Alteração"
         XFL_CODIGOMATERIAL = Chave
         subPreencheCampos
-        SubHabilitaBotoes
+        subHabilitaBotoes
     End If
     
     If (PControleOrcamentoObra) Then
@@ -2654,7 +2654,7 @@ Sub subPreencheCampos()
     
     TxtDescricao.Text = FunNulo(XFO_MATERIAIS!mate_tx_descricao.Value)
     TxtCodOrcamento.Text = FunNulo(XFO_MATERIAIS!mate_tx_CodOrcamento.Value)
-    CboRamoAtv.BoundText = FunNulo(XFO_MATERIAIS!raat_cd_ramoatividade.Value)
+    'CboRamoAtv.BoundText = FunNulo(XFO_MATERIAIS!raat_cd_ramoatividade.Value)
     
     If FunNulo(XFO_MATERIAIS!mate_tx_ServicoEspecializado.Value) = "S" Then
         OptServicoEspSim.Value = True
@@ -2688,7 +2688,7 @@ Private Sub CmdGravar_Click()
         If TxtCodigoInsumo.Text = "" Then
             'Seleciona o Ultimo codigo de estoque do material
             XLT_SQL = "SELECT MAX(mate_cd_Estoque) AS mate_cd_Estoque FROM Materiais WHERE cate_cd_Categoria = " & _
-                      DatCategorias.Recordset!cate_cd_Categoria.Value
+                      DatCategorias.Recordset!cate_cd_categoria.Value
             SubQOpenRecordset XFO_MATERIAIS, XLT_SQL, Estatico
                                 
             If IsNull(XFO_MATERIAIS!mate_cd_Estoque.Value) Then
@@ -2707,7 +2707,7 @@ Private Sub CmdGravar_Click()
         
         'Os campos que só serão gravados uma vez podem ser colocados aqui
         MskCategoria.PromptInclude = True
-        XFO_MATERIAIS!cate_cd_Categoria.Value = FunNulo(DatCategorias.Recordset!cate_cd_Categoria.Value)
+        XFO_MATERIAIS!cate_cd_categoria.Value = FunNulo(DatCategorias.Recordset!cate_cd_categoria.Value)
     Else    'Alteração
         SubQOpenRecordset XFO_MATERIAIS, "SELECT * FROM materiais WHERE mate_cd_reduzido = " & _
         XFL_CODIGOMATERIAL, Dinamico
@@ -2717,7 +2717,7 @@ Private Sub CmdGravar_Click()
     XLT_SQL = "UPDATE Categorias SET Categorias.cate_cd_UltCodEstoque = '" & _
               Format(TxtCodigoInsumo.Text, "0000") & _
               "' WHERE Categorias.cate_cd_Categoria=" & _
-              DatCategorias.Recordset!cate_cd_Categoria.Value
+              DatCategorias.Recordset!cate_cd_categoria.Value
     Conexao.Execute XLT_SQL
     
     XFO_MATERIAIS!mate_tx_NomeBase = FunNulo(TxtIdentificacao.Text)
@@ -2726,9 +2726,9 @@ Private Sub CmdGravar_Click()
     XFO_MATERIAIS!mate_tx_descricao = FunNulo(TxtDescricao.Text)
     XFO_MATERIAIS!mate_tx_CodOrcamento = FunNulo(TxtCodOrcamento.Text)
     XFO_MATERIAIS!mate_cd_Estoque = TxtCodigoInsumo.Text
-    XFO_MATERIAIS!cate_cd_Categoria = FunNulo(DatCategorias.Recordset!cate_cd_Categoria.Value)
+    XFO_MATERIAIS!cate_cd_categoria = FunNulo(DatCategorias.Recordset!cate_cd_categoria.Value)
     XFO_MATERIAIS!mate_tx_lembrete = funNull(txtLembrete.Text)
-    XFO_MATERIAIS!raat_cd_ramoatividade = funNull(CboRamoAtv.BoundText)
+    'XFO_MATERIAIS!raat_cd_ramoatividade = funNull(CboRamoAtv.BoundText)
     
     'Inclusão dos campos por Filipe Roger 29/10/2015
     XFO_MATERIAIS!mate_vl_ValorReferencia = funNull(TxtValorReferencia.Text)
@@ -3062,7 +3062,7 @@ Private Sub TxtCodigoInsumo_LostFocus()
     
     If TxtCodigoInsumo.Text <> "" And TxtCodigoInsumo.Text <> Right(LblCodigoEstoque.Caption, 4) Then
         XLT_SQL = "SELECT mate_tx_NomeBase FROM Materiais WHERE cate_cd_categoria = " & _
-                DatCategorias.Recordset!cate_cd_Categoria.Value & _
+                DatCategorias.Recordset!cate_cd_categoria.Value & _
                 " AND mate_cd_Estoque = " & TxtCodigoInsumo.Text
                           
         SubQOpenRecordset XFO_MATERIAIS, XLT_SQL, Estatico
