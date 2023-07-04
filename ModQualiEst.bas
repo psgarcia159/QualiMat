@@ -580,6 +580,7 @@ Public Function funUnidFornPadrao(XLL_CODMATERIAL As Long, _
     End If
     XLO_UNIDADE.Close
 End Function
+
 'Efetua calculo de custo medio e atualização de saldo, quando da entrada do material - INCLUSAO
 Public Sub SubInclusaoSalCMEntrada(XLT_TIPONOTA As String, _
                                    XLF_VLMERCADORIA As Double, _
@@ -652,7 +653,7 @@ Public Sub SubInclusaoSalCMEntrada(XLT_TIPONOTA As String, _
         XLF_VLTOTNOTA = (XLF_VLMERCADORIA + XLF_VLFRETE + _
                          XLF_VLSEGURO + XLF_VLOUTRASDESPESAS + _
                          XLF_VLIPINOTA) - XLF_VLDESCONTOS
-    Else                        'FRETE FOB
+    Else                            'FRETE FOB
         XLF_VLTOTNOTA = (XLF_VLMERCADORIA + XLF_VLFRETEFOB + _
                          XLF_VLSEGURO + XLF_VLOUTRASDESPESAS + _
                          XLF_VLIPINOTA) - XLF_VLDESCONTOS
@@ -687,22 +688,33 @@ Public Sub SubInclusaoSalCMEntrada(XLT_TIPONOTA As String, _
             XLT_NATITEM = VLX_ITENS(XGI_INDICE, 14)     'NATUREZA DO ITEM
             
 
-'CALCULOS
+            ' CALCULOS
+            ' --------------------------------------
+            
+            ' CALCULA O VALOR TOTAL DO ITEM + IPI
+            ' ValorTotalItem = (QtdeItemMov * ValorUnitárioItem) + (QtdeItemMov * ValorUnitárioItem * PercIPIItem / 100)
             XLF_VLITEMMOV = (XLF_VLQTITEMMOV * XLF_VLUNITEMMOV) + ((XLF_VLQTITEMMOV * XLF_VLUNITEMMOV) * _
                             (XLF_VLIPITEMMOV / 100))
+                            
+            ' CALCULA O PERCENTUAL DO VALOR DO ITEM SOBRE O VALOR DA NOTA (AMBOS COM IPI)
             XLF_PCITEMMOV = XLF_VLITEMMOV / XLF_VLNOTAIPI
+            
+            ' RECALCULA O VALOR UNITÁRIO DO ITEM PROPORCIONAL AO VALOR DA NOTA (C/IMPOSTOS, FRETE, ...)
+            ' ValorUnitarioCalculado = (ValorTotalNota * PercentualValorItemNaNota / QtdeItemMov)
             XLF_VLUNITITEM = (XLF_VLTOTNOTA * XLF_PCITEMMOV) / XLF_VLQTITEMMOV
                         
-'CONVERTE QUANTIDADE PARA UNIDADE DE CONTROLE
+            ' CONVERTE QUANTIDADE DA UNIDADE DE FORNECIMENTO PARA UNIDADE DE CONTROLE PADRÃO
+            ' QtdeUnidadePadrão = (QtdeItemMov * UnidadePadrão)
             XLF_VLQTITEMMOV = FunConverteUnContrPadrao(XLL_CODITEM, XLT_UNFORNECIME, XLF_VLQTITEMMOV)
 
-'DIVIDE O VALOR UNITARIO DO ITEM PELO FATOR DA UNID. DE CONTROLE PADRAO
+            ' RECALCULA O VALOR UNITARIO EM FUNÇÃO DA DIVISÃO DA QUANTIDADE DO ITEM PELO FATOR DA UNIDADE DE CONTROLE PADRÃO
+            ' ValorUnitarioCalculado = ValorUnitarioCalculado * (QtdeItemMov / QtdeUnidadePadrão)
             XLF_VLUNITITEM = XLF_VLUNITITEM * (VLX_ITENS(XGI_INDICE, 4) / XLF_VLQTITEMMOV)
 
-'ATUALIZA VALOR UNITARIO INDEXADO
+            ' ATUALIZA VALOR UNITARIO INDEXADO
             XLF_VLUNITITEMIND = XLF_VLUNITITEM / XLF_INDEXADOR
 
-'PEGA INFORMAÇÕES DO SALDO NO ALMOXARIFADO
+            ' PEGA INFORMAÇÕES DO SALDO NO ALMOXARIFADO
             XLO_SALDO.Close
             XLO_SALDO.Open
             XLO_SALDO.Filter = "(mate_cd_Reduzido=" & XLL_CODITEM & ")"
@@ -712,34 +724,54 @@ Public Sub SubInclusaoSalCMEntrada(XLT_TIPONOTA As String, _
             XLF_CMNACIONAL = FunNuloVal(XLO_SALDO!slma_vl_CustoMedioNacional)
             XLF_CMINDEXADO = FunNuloVal(XLO_SALDO!slma_vl_CustoMedioIndexado)
 
-'PEGA INFORMAÇÕES DE SALDO GERAL E CUSTO MEDIO
+            ' PEGA INFORMAÇÕES DE SALDO GERAL E CUSTO MEDIO
             XLO_CUSTOMEDIO.Close
             XLO_CUSTOMEDIO.Open
             XLO_CUSTOMEDIO.Filter = "(mate_cd_Reduzido=" & XLL_CODITEM & ")"
             XLF_SALDOMATERIAL = CDbl(FunNuloVal(XLO_CUSTOMEDIO!SaldCompra)) + CDbl(FunNuloVal(XLO_CUSTOMEDIO!SaldDoado))
 
-'CALCULA CUSTO MÉDIO
-            If XLT_TIPONOTA = "1" Then 'Entrada Normal
-                If (XLF_SALDOMATERIAL <= 0) Then
-                    XLF_CUSTOMEDION = XLF_VLUNITITEM / XLF_VLQTITEMMOV
-                Else
+'            ' CALCULA CUSTO MÉDIO
+'            If XLT_TIPONOTA = "1" Then 'Entrada Normal
+'                If (XLF_SALDOMATERIAL <= 0) Then
+'                    XLF_CUSTOMEDION = XLF_VLUNITITEM / XLF_VLQTITEMMOV
+'                Else
+'                    XLF_CUSTOMEDION = ((XLF_VLQTITEMMOV * XLF_VLUNITITEM) + _
+'                                       (XLF_SALDOMATERIAL * XLF_CMNACIONAL)) / _
+'                                       (XLF_VLQTITEMMOV + XLF_SALDOMATERIAL)
+'
+'                    If (XLF_SALDOMATERIAL <= 0) Then
+'                        XLF_CUSTOMEDIOI = XLF_VLUNITITEMIND / XLF_VLQTITEMMOV
+'                    Else
+'                        XLF_CUSTOMEDIOI = ((XLF_VLQTITEMMOV * XLF_VLUNITITEMIND) + _
+'                                           (XLF_SALDOMATERIAL * XLF_CMINDEXADO)) / _
+'                                           (XLF_VLQTITEMMOV + XLF_SALDOMATERIAL)
+'                    End If
+'
+'                End If
+'
+'            Else
+'                XLF_CUSTOMEDION = XLF_VLUNITITEM
+'                XLF_CUSTOMEDIOI = XLF_VLUNITITEMIND
+'            End If
+
+            ' CALCULA CUSTO MÉDIO - Revisto em 27/01/2023 p/Paulo Garcia (paulo@interativabr.com)
+            ' CustoMedio = ((QtdeItemMov * ValorUnitarioCalculado) + (QtdeSaldoAnterior * CustoMedioAnterior)) / (QtdeItemMov + QtdeSaldoAnterior)
+            If (XLT_TIPONOTA = "1" And XLF_SALDOMATERIAL > 0) Then
+                
                     XLF_CUSTOMEDION = ((XLF_VLQTITEMMOV * XLF_VLUNITITEM) + _
                                        (XLF_SALDOMATERIAL * XLF_CMNACIONAL)) / _
                                        (XLF_VLQTITEMMOV + XLF_SALDOMATERIAL)
-                If (XLF_SALDOMATERIAL <= 0) Then
-                    XLF_CUSTOMEDIOI = XLF_VLUNITITEMIND / XLF_VLQTITEMMOV
-                Else
+                                       
                     XLF_CUSTOMEDIOI = ((XLF_VLQTITEMMOV * XLF_VLUNITITEMIND) + _
                                        (XLF_SALDOMATERIAL * XLF_CMINDEXADO)) / _
                                        (XLF_VLQTITEMMOV + XLF_SALDOMATERIAL)
-                End If
-                End If
+
             Else
                 XLF_CUSTOMEDION = XLF_VLUNITITEM
                 XLF_CUSTOMEDIOI = XLF_VLUNITITEMIND
             End If
 
-'GRAVAÇÃO DE SALDO
+            ' GRAVAÇÃO DE SALDO
             XGT_SQL = "UPDATE SaldoMateriais SET "
             Select Case XLT_NATITEM
                 Case "N"      'COMPRADO
@@ -755,7 +787,7 @@ Public Sub SubInclusaoSalCMEntrada(XLT_TIPONOTA As String, _
             XGT_SQL = XGT_SQL & " WHERE cere_cd_Pcr='" & XLT_ALMOXARIFADO & "' AND mate_cd_Reduzido=" & XLL_CODITEM
             Conexao.Execute XGT_SQL
 
-'GRAVAÇÃO DE CUSTO MÉDIO
+            'GRAVAÇÃO DE CUSTO MÉDIO
             XLB_CUSTOMEDIO = False
             XGT_SQL = "UPDATE  ConsESTSaldoMateriaisEMP SET "
             If (XLT_TPDOCUMENTO = "1" Or XLF_CMNACIONAL = 0) Or (XLT_TPDOCUMENTO = "0" And XLF_SLCOMPRADO = 0 And XLF_SLDOACAO = 0 And XLF_SLCONSIGNACAO = 0) Then
@@ -773,7 +805,7 @@ Public Sub SubInclusaoSalCMEntrada(XLT_TIPONOTA As String, _
 End Sub
 
 
-
+' Subrotina não chamada ???
 Public Sub SubSaldoCMTotalTemp(VLX_ITENS As XArray, XLB_RECALCULACONSUMO As Boolean, XLD_DATANF As Date)
 
 'PARAMETROS

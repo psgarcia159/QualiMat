@@ -6,7 +6,7 @@ Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
 Object = "{0D623638-DBA2-11D1-B5DF-0060976089D0}#7.0#0"; "tdbg7.ocx"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Begin VB.Form FrmEntradaMateriais 
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Cadastro de Notas Fiscais de Compra"
@@ -627,15 +627,10 @@ Begin VB.Form FrmEntradaMateriais
       TabPicture(1)   =   "FrmEntradaMateriais.frx":0028
       Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "LblFornecedor(1)"
-      Tab(1).Control(0).Enabled=   0   'False
       Tab(1).Control(1)=   "CboFornecedor(1)"
-      Tab(1).Control(1).Enabled=   0   'False
       Tab(1).Control(2)=   "PanCrDestino"
-      Tab(1).Control(2).Enabled=   0   'False
       Tab(1).Control(3)=   "PanLoteFinanceiro"
-      Tab(1).Control(3).Enabled=   0   'False
       Tab(1).Control(4)=   "FraNotaFiscal"
-      Tab(1).Control(4).Enabled=   0   'False
       Tab(1).ControlCount=   5
       TabCaption(2)   =   "&Valores"
       TabPicture(2)   =   "FrmEntradaMateriais.frx":0044
@@ -791,7 +786,7 @@ Begin VB.Form FrmEntradaMateriais
                Italic          =   0   'False
                Strikethrough   =   0   'False
             EndProperty
-            Format          =   62586881
+            Format          =   82837505
             CurrentDate     =   37386
          End
          Begin Threed.SSCommand CmdLimpaFornecedorFob 
@@ -1028,7 +1023,7 @@ Begin VB.Form FrmEntradaMateriais
             Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
             Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=794"
             Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-            Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=66065"
+            Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1049105"
             Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
             Splits(0)._ColumnProps(7)=   "Column(0).Order=1"
             Splits(0)._ColumnProps(8)=   "Column(0)._MinWidth=24540316"
@@ -1036,7 +1031,7 @@ Begin VB.Form FrmEntradaMateriais
             Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
             Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=2434"
             Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-            Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=74258"
+            Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1057298"
             Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
             Splits(0)._ColumnProps(15)=   "Column(1).FetchStyle=1"
             Splits(0)._ColumnProps(16)=   "Column(1).AllowFocus=0"
@@ -1046,7 +1041,7 @@ Begin VB.Form FrmEntradaMateriais
             Splits(0)._ColumnProps(20)=   "Column(2).DividerColor=0"
             Splits(0)._ColumnProps(21)=   "Column(2)._WidthInPix=2963"
             Splits(0)._ColumnProps(22)=   "Column(2)._EditAlways=0"
-            Splits(0)._ColumnProps(23)=   "Column(2)._ColStyle=66065"
+            Splits(0)._ColumnProps(23)=   "Column(2)._ColStyle=1049105"
             Splits(0)._ColumnProps(24)=   "Column(2).WrapText=1"
             Splits(0)._ColumnProps(25)=   "Column(2).FetchStyle=1"
             Splits(0)._ColumnProps(26)=   "Column(2).Order=3"
@@ -1055,7 +1050,7 @@ Begin VB.Form FrmEntradaMateriais
             Splits(0)._ColumnProps(29)=   "Column(3).DividerColor=0"
             Splits(0)._ColumnProps(30)=   "Column(3)._WidthInPix=2646"
             Splits(0)._ColumnProps(31)=   "Column(3)._EditAlways=0"
-            Splits(0)._ColumnProps(32)=   "Column(3)._ColStyle=66066"
+            Splits(0)._ColumnProps(32)=   "Column(3)._ColStyle=1049106"
             Splits(0)._ColumnProps(33)=   "Column(3).WrapText=1"
             Splits(0)._ColumnProps(34)=   "Column(3).FetchStyle=1"
             Splits(0)._ColumnProps(35)=   "Column(3).Order=4"
@@ -1065,7 +1060,7 @@ Begin VB.Form FrmEntradaMateriais
             Splits(0)._ColumnProps(39)=   "Column(4)._WidthInPix=2646"
             Splits(0)._ColumnProps(40)=   "Column(4)._EditAlways=0"
             Splits(0)._ColumnProps(41)=   "Column(4).AllowSizing=0"
-            Splits(0)._ColumnProps(42)=   "Column(4)._ColStyle=66064"
+            Splits(0)._ColumnProps(42)=   "Column(4)._ColStyle=1049104"
             Splits(0)._ColumnProps(43)=   "Column(4).Visible=0"
             Splits(0)._ColumnProps(44)=   "Column(4).WrapText=1"
             Splits(0)._ColumnProps(45)=   "Column(4).FetchStyle=1"
@@ -1075,7 +1070,7 @@ Begin VB.Form FrmEntradaMateriais
             Splits(0)._ColumnProps(49)=   "Column(5).DividerColor=0"
             Splits(0)._ColumnProps(50)=   "Column(5)._WidthInPix=2646"
             Splits(0)._ColumnProps(51)=   "Column(5)._EditAlways=0"
-            Splits(0)._ColumnProps(52)=   "Column(5)._ColStyle=66064"
+            Splits(0)._ColumnProps(52)=   "Column(5)._ColStyle=1049104"
             Splits(0)._ColumnProps(53)=   "Column(5).Visible=0"
             Splits(0)._ColumnProps(54)=   "Column(5).Order=6"
             Splits.Count    =   1
@@ -2069,7 +2064,7 @@ Begin VB.Form FrmEntradaMateriais
                Italic          =   0   'False
                Strikethrough   =   0   'False
             EndProperty
-            Format          =   62586881
+            Format          =   82837505
             CurrentDate     =   37386
          End
          Begin MSComCtl2.DTPicker DtpEntrega 
@@ -2091,7 +2086,7 @@ Begin VB.Form FrmEntradaMateriais
                Strikethrough   =   0   'False
             EndProperty
             CustomFormat    =   "dd/MM/yy hh:mm:ss"
-            Format          =   62586881
+            Format          =   82837505
             CurrentDate     =   37386
          End
          Begin MSDataListLib.DataCombo CboTipoDocumento 
@@ -2526,7 +2521,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=820"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=66065"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1049105"
          Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(7)=   "Column(0).Order=1"
          Splits(0)._ColumnProps(8)=   "Column(0)._MinWidth=24540316"
@@ -2534,7 +2529,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=1826"
          Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=74258"
+         Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=1057298"
          Splits(0)._ColumnProps(14)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(15)=   "Column(1).FetchStyle=1"
          Splits(0)._ColumnProps(16)=   "Column(1).AllowFocus=0"
@@ -2544,7 +2539,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(20)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(21)=   "Column(2)._WidthInPix=3096"
          Splits(0)._ColumnProps(22)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(23)=   "Column(2)._ColStyle=66065"
+         Splits(0)._ColumnProps(23)=   "Column(2)._ColStyle=1049105"
          Splits(0)._ColumnProps(24)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(25)=   "Column(2).FetchStyle=1"
          Splits(0)._ColumnProps(26)=   "Column(2).Order=3"
@@ -2553,7 +2548,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(29)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(30)=   "Column(3)._WidthInPix=2646"
          Splits(0)._ColumnProps(31)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(32)=   "Column(3)._ColStyle=66066"
+         Splits(0)._ColumnProps(32)=   "Column(3)._ColStyle=1049106"
          Splits(0)._ColumnProps(33)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(34)=   "Column(3).FetchStyle=1"
          Splits(0)._ColumnProps(35)=   "Column(3).Order=4"
@@ -2563,7 +2558,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(39)=   "Column(4)._WidthInPix=2646"
          Splits(0)._ColumnProps(40)=   "Column(4)._EditAlways=0"
          Splits(0)._ColumnProps(41)=   "Column(4).AllowSizing=0"
-         Splits(0)._ColumnProps(42)=   "Column(4)._ColStyle=66064"
+         Splits(0)._ColumnProps(42)=   "Column(4)._ColStyle=1049104"
          Splits(0)._ColumnProps(43)=   "Column(4).Visible=0"
          Splits(0)._ColumnProps(44)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(45)=   "Column(4).FetchStyle=1"
@@ -2573,7 +2568,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(49)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(50)=   "Column(5)._WidthInPix=2646"
          Splits(0)._ColumnProps(51)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(52)=   "Column(5)._ColStyle=66064"
+         Splits(0)._ColumnProps(52)=   "Column(5)._ColStyle=1049104"
          Splits(0)._ColumnProps(53)=   "Column(5).Visible=0"
          Splits(0)._ColumnProps(54)=   "Column(5).Order=6"
          Splits.Count    =   1
@@ -2802,7 +2797,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=1402"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=66065"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=1049105"
          Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(7)=   "Column(0).FetchStyle=1"
          Splits(0)._ColumnProps(8)=   "Column(0).Order=1"
@@ -2811,7 +2806,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(11)=   "Column(1).DividerColor=0"
          Splits(0)._ColumnProps(12)=   "Column(1)._WidthInPix=3493"
          Splits(0)._ColumnProps(13)=   "Column(1)._EditAlways=0"
-         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=66064"
+         Splits(0)._ColumnProps(14)=   "Column(1)._ColStyle=1049104"
          Splits(0)._ColumnProps(15)=   "Column(1).WrapText=1"
          Splits(0)._ColumnProps(16)=   "Column(1).FetchStyle=1"
          Splits(0)._ColumnProps(17)=   "Column(1).Order=2"
@@ -2820,7 +2815,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(20)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(21)=   "Column(2)._WidthInPix=2540"
          Splits(0)._ColumnProps(22)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(23)=   "Column(2)._ColStyle=66064"
+         Splits(0)._ColumnProps(23)=   "Column(2)._ColStyle=1049104"
          Splits(0)._ColumnProps(24)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(25)=   "Column(2).FetchStyle=1"
          Splits(0)._ColumnProps(26)=   "Column(2).Order=3"
@@ -2829,7 +2824,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(29)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(30)=   "Column(3)._WidthInPix=820"
          Splits(0)._ColumnProps(31)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(32)=   "Column(3)._ColStyle=74257"
+         Splits(0)._ColumnProps(32)=   "Column(3)._ColStyle=1057297"
          Splits(0)._ColumnProps(33)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(34)=   "Column(3).FetchStyle=1"
          Splits(0)._ColumnProps(35)=   "Column(3).AllowFocus=0"
@@ -2839,7 +2834,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(39)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(40)=   "Column(4)._WidthInPix=1032"
          Splits(0)._ColumnProps(41)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(42)=   "Column(4)._ColStyle=74258"
+         Splits(0)._ColumnProps(42)=   "Column(4)._ColStyle=1057298"
          Splits(0)._ColumnProps(43)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(44)=   "Column(4).FetchStyle=1"
          Splits(0)._ColumnProps(45)=   "Column(4).AllowFocus=0"
@@ -2848,7 +2843,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(48)=   "Column(5).DividerColor=0"
          Splits(0)._ColumnProps(49)=   "Column(5)._WidthInPix=1508"
          Splits(0)._ColumnProps(50)=   "Column(5)._EditAlways=0"
-         Splits(0)._ColumnProps(51)=   "Column(5)._ColStyle=74258"
+         Splits(0)._ColumnProps(51)=   "Column(5)._ColStyle=1057298"
          Splits(0)._ColumnProps(52)=   "Column(5).WrapText=1"
          Splits(0)._ColumnProps(53)=   "Column(5).FetchStyle=1"
          Splits(0)._ColumnProps(54)=   "Column(5).AllowFocus=0"
@@ -2857,7 +2852,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(57)=   "Column(6).DividerColor=0"
          Splits(0)._ColumnProps(58)=   "Column(6)._WidthInPix=1270"
          Splits(0)._ColumnProps(59)=   "Column(6)._EditAlways=0"
-         Splits(0)._ColumnProps(60)=   "Column(6)._ColStyle=66066"
+         Splits(0)._ColumnProps(60)=   "Column(6)._ColStyle=1049106"
          Splits(0)._ColumnProps(61)=   "Column(6).WrapText=1"
          Splits(0)._ColumnProps(62)=   "Column(6).FetchStyle=1"
          Splits(0)._ColumnProps(63)=   "Column(6).Order=7"
@@ -2866,7 +2861,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(66)=   "Column(7)._WidthInPix=556"
          Splits(0)._ColumnProps(67)=   "Column(7)._EditAlways=0"
          Splits(0)._ColumnProps(68)=   "Column(7).AllowSizing=0"
-         Splits(0)._ColumnProps(69)=   "Column(7)._ColStyle=66064"
+         Splits(0)._ColumnProps(69)=   "Column(7)._ColStyle=1049104"
          Splits(0)._ColumnProps(70)=   "Column(7).Visible=0"
          Splits(0)._ColumnProps(71)=   "Column(7).AllowFocus=0"
          Splits(0)._ColumnProps(72)=   "Column(7).Order=8"
@@ -2875,7 +2870,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(75)=   "Column(8)._WidthInPix=2646"
          Splits(0)._ColumnProps(76)=   "Column(8)._EditAlways=0"
          Splits(0)._ColumnProps(77)=   "Column(8).AllowSizing=0"
-         Splits(0)._ColumnProps(78)=   "Column(8)._ColStyle=66064"
+         Splits(0)._ColumnProps(78)=   "Column(8)._ColStyle=1049104"
          Splits(0)._ColumnProps(79)=   "Column(8).Visible=0"
          Splits(0)._ColumnProps(80)=   "Column(8).AllowFocus=0"
          Splits(0)._ColumnProps(81)=   "Column(8).Order=9"
@@ -2884,7 +2879,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(84)=   "Column(9)._WidthInPix=2646"
          Splits(0)._ColumnProps(85)=   "Column(9)._EditAlways=0"
          Splits(0)._ColumnProps(86)=   "Column(9).AllowSizing=0"
-         Splits(0)._ColumnProps(87)=   "Column(9)._ColStyle=66064"
+         Splits(0)._ColumnProps(87)=   "Column(9)._ColStyle=1049104"
          Splits(0)._ColumnProps(88)=   "Column(9).Visible=0"
          Splits(0)._ColumnProps(89)=   "Column(9).AllowFocus=0"
          Splits(0)._ColumnProps(90)=   "Column(9).Order=10"
@@ -2893,7 +2888,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(93)=   "Column(10)._WidthInPix=2646"
          Splits(0)._ColumnProps(94)=   "Column(10)._EditAlways=0"
          Splits(0)._ColumnProps(95)=   "Column(10).AllowSizing=0"
-         Splits(0)._ColumnProps(96)=   "Column(10)._ColStyle=66064"
+         Splits(0)._ColumnProps(96)=   "Column(10)._ColStyle=1049104"
          Splits(0)._ColumnProps(97)=   "Column(10).Visible=0"
          Splits(0)._ColumnProps(98)=   "Column(10).AllowFocus=0"
          Splits(0)._ColumnProps(99)=   "Column(10).Order=11"
@@ -2903,7 +2898,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(103)=   "Column(11)._WidthInPix=2646"
          Splits(0)._ColumnProps(104)=   "Column(11)._EditAlways=0"
          Splits(0)._ColumnProps(105)=   "Column(11).AllowSizing=0"
-         Splits(0)._ColumnProps(106)=   "Column(11)._ColStyle=66064"
+         Splits(0)._ColumnProps(106)=   "Column(11)._ColStyle=1049104"
          Splits(0)._ColumnProps(107)=   "Column(11).Visible=0"
          Splits(0)._ColumnProps(108)=   "Column(11).AllowFocus=0"
          Splits(0)._ColumnProps(109)=   "Column(11).Order=12"
@@ -2912,7 +2907,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(112)=   "Column(12)._WidthInPix=2646"
          Splits(0)._ColumnProps(113)=   "Column(12)._EditAlways=0"
          Splits(0)._ColumnProps(114)=   "Column(12).AllowSizing=0"
-         Splits(0)._ColumnProps(115)=   "Column(12)._ColStyle=66064"
+         Splits(0)._ColumnProps(115)=   "Column(12)._ColStyle=1049104"
          Splits(0)._ColumnProps(116)=   "Column(12).Visible=0"
          Splits(0)._ColumnProps(117)=   "Column(12).AllowFocus=0"
          Splits(0)._ColumnProps(118)=   "Column(12).Order=13"
@@ -2921,7 +2916,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(121)=   "Column(13)._WidthInPix=2646"
          Splits(0)._ColumnProps(122)=   "Column(13)._EditAlways=0"
          Splits(0)._ColumnProps(123)=   "Column(13).AllowSizing=0"
-         Splits(0)._ColumnProps(124)=   "Column(13)._ColStyle=66064"
+         Splits(0)._ColumnProps(124)=   "Column(13)._ColStyle=1049104"
          Splits(0)._ColumnProps(125)=   "Column(13).Visible=0"
          Splits(0)._ColumnProps(126)=   "Column(13).AllowFocus=0"
          Splits(0)._ColumnProps(127)=   "Column(13).Order=14"
@@ -2930,7 +2925,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(130)=   "Column(14)._WidthInPix=2646"
          Splits(0)._ColumnProps(131)=   "Column(14)._EditAlways=0"
          Splits(0)._ColumnProps(132)=   "Column(14).AllowSizing=0"
-         Splits(0)._ColumnProps(133)=   "Column(14)._ColStyle=66064"
+         Splits(0)._ColumnProps(133)=   "Column(14)._ColStyle=1049104"
          Splits(0)._ColumnProps(134)=   "Column(14).Visible=0"
          Splits(0)._ColumnProps(135)=   "Column(14).AllowFocus=0"
          Splits(0)._ColumnProps(136)=   "Column(14).Order=15"
@@ -2939,7 +2934,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(139)=   "Column(15)._WidthInPix=2011"
          Splits(0)._ColumnProps(140)=   "Column(15)._EditAlways=0"
          Splits(0)._ColumnProps(141)=   "Column(15).AllowSizing=0"
-         Splits(0)._ColumnProps(142)=   "Column(15)._ColStyle=66066"
+         Splits(0)._ColumnProps(142)=   "Column(15)._ColStyle=1049106"
          Splits(0)._ColumnProps(143)=   "Column(15).Visible=0"
          Splits(0)._ColumnProps(144)=   "Column(15).FetchStyle=1"
          Splits(0)._ColumnProps(145)=   "Column(15).AllowFocus=0"
@@ -2948,7 +2943,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(148)=   "Column(16).DividerColor=0"
          Splits(0)._ColumnProps(149)=   "Column(16)._WidthInPix=2646"
          Splits(0)._ColumnProps(150)=   "Column(16)._EditAlways=0"
-         Splits(0)._ColumnProps(151)=   "Column(16)._ColStyle=66064"
+         Splits(0)._ColumnProps(151)=   "Column(16)._ColStyle=1049104"
          Splits(0)._ColumnProps(152)=   "Column(16).Visible=0"
          Splits(0)._ColumnProps(153)=   "Column(16).WrapText=1"
          Splits(0)._ColumnProps(154)=   "Column(16).Order=17"
@@ -2956,7 +2951,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(156)=   "Column(17).DividerColor=0"
          Splits(0)._ColumnProps(157)=   "Column(17)._WidthInPix=2646"
          Splits(0)._ColumnProps(158)=   "Column(17)._EditAlways=0"
-         Splits(0)._ColumnProps(159)=   "Column(17)._ColStyle=66064"
+         Splits(0)._ColumnProps(159)=   "Column(17)._ColStyle=1049104"
          Splits(0)._ColumnProps(160)=   "Column(17).Visible=0"
          Splits(0)._ColumnProps(161)=   "Column(17).WrapText=1"
          Splits(0)._ColumnProps(162)=   "Column(17).Order=18"
@@ -2964,7 +2959,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(164)=   "Column(18).DividerColor=0"
          Splits(0)._ColumnProps(165)=   "Column(18)._WidthInPix=1852"
          Splits(0)._ColumnProps(166)=   "Column(18)._EditAlways=0"
-         Splits(0)._ColumnProps(167)=   "Column(18)._ColStyle=66066"
+         Splits(0)._ColumnProps(167)=   "Column(18)._ColStyle=1049106"
          Splits(0)._ColumnProps(168)=   "Column(18).Visible=0"
          Splits(0)._ColumnProps(169)=   "Column(18).WrapText=1"
          Splits(0)._ColumnProps(170)=   "Column(18).Order=19"
@@ -2972,7 +2967,7 @@ Begin VB.Form FrmEntradaMateriais
          Splits(0)._ColumnProps(172)=   "Column(19).DividerColor=0"
          Splits(0)._ColumnProps(173)=   "Column(19)._WidthInPix=1826"
          Splits(0)._ColumnProps(174)=   "Column(19)._EditAlways=0"
-         Splits(0)._ColumnProps(175)=   "Column(19)._ColStyle=66066"
+         Splits(0)._ColumnProps(175)=   "Column(19)._ColStyle=1049106"
          Splits(0)._ColumnProps(176)=   "Column(19).Visible=0"
          Splits(0)._ColumnProps(177)=   "Column(19).WrapText=1"
          Splits(0)._ColumnProps(178)=   "Column(19).Order=20"
@@ -3954,7 +3949,7 @@ Begin VB.Form FrmEntradaMateriais
          _ExtentX        =   2143
          _ExtentY        =   556
          _Version        =   393216
-         Format          =   62586881
+         Format          =   82837505
          CurrentDate     =   37391
       End
       Begin VB.Label LblDtVencFob 
@@ -4157,7 +4152,7 @@ Begin VB.Form FrmEntradaMateriais
          _ExtentX        =   2143
          _ExtentY        =   556
          _Version        =   393216
-         Format          =   62586881
+         Format          =   82837505
          CurrentDate     =   37391
       End
       Begin VB.Label LblDtVencimento 
@@ -7495,9 +7490,24 @@ Private Sub CmdGravar_Click()
 
     'ATUALIZA SALDO DO MATERIAL E CUSTO MEDIO
     If XInserir = "I" Then
-        If DtpEntrega.Value >= XFD_ULTENTRADA Then 'SE DATA DE ENTREGA IGUAL A ULTIMA DATA
+        If DtpEntrega.Value >= XFD_ULTENTRADA Then 'SE DATA DE ENTREGA MAIOR OU IGUAL A ULTIMA DATA DE ENTRADA
             If XFT_ESTOQUEENTRADA <> "7" Then
-                SubInclusaoSalCMEntrada XFT_ESTOQUEENTRADA, LblValMercadoria(0).Caption, _
+            
+'           SubInclusaoSalCMEntrada XLT_TIPONOTA,           O TIPO DA NOTA FISCAL NO CASO DE ENTRADA (1-ENTRADA NORMAL, 6-APL)
+'                                   XLF_VLMERCADORIA,       VALOR DA MERCADORIA NA NOTA
+'                                   XLB_CHFRETE,            TIPO DO FRETE = OPCAO DE FRETE NORMAL E FRETE FOB
+'                                   XLF_VLFRETE,            VALOR DO FRETE NORMAL
+'                                   XLF_VLFRETEFOB,         VALOR DO FRETE FOB
+'                                   XLF_VLSEGURO,           VALOR DO SEGURO
+'                                   XLF_VLOUTRASDESPESAS,   VALOR DE OUTRAS DEPESAS
+'                                   XLF_VLDESCONTOS,        VALOR DE DESCONTOS
+'                                   XLF_VLIPINOTA,          VALOR DO TOTAL DO IPI NA NOTA
+'                                   VLX_ITENS,              ARRAY QUE ARMAZENA OS ITENS DA NOTA
+'                                   XLT_ALMOXARIFADO,       CODIGO DO ALMOXARIFADO
+'                                   XLD_DTMOVIMENTO         DATA DO MOVIMENTO
+            
+                SubInclusaoSalCMEntrada XFT_ESTOQUEENTRADA, _
+                    LblValMercadoria(0).Caption, _
                     IIf(ChkFrete.Value = 1, True, False), _
                     TxtVlFrete.Text, TxtVlFreteFob.Text, TxtVlSeguro.Text, _
                     TxtVlOutrasDespesas.Text, TxtVlDesconto.Text, LblValIpi.Caption, _
@@ -7505,7 +7515,7 @@ Private Sub CmdGravar_Click()
             Else
                 SubSaldoCMTotal VFX_ITENS, False, DtpEntrega.Value
             End If
-        Else 'SE DATA DE ENTREGA DIFERENTE DA ULTIMA DATA
+        Else 'SE DATA DE ENTREGA ANTERIOR À ULTIMA DATA DE ENTRADA
             SubSaldoCMTotal VFX_ITENS, True, DtpEntrega.Value
         End If
     Else
